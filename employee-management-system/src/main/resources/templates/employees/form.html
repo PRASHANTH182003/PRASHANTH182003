@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${pageTitle} + ' | EMS'">Employee Form | EMS</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" />
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">EMS</span>
+        <span class="brand-text">Employee Management System</span>
+    </div>
+    <nav>
+        <a th:href="@{/employees}" class="nav-link">Employees</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+    <section class="page-head">
+        <div>
+            <h1 th:text="${pageTitle}">Add New Employee</h1>
+            <p class="muted">Fill in the details below. Fields marked * are required.</p>
+        </div>
+        <a th:href="@{/employees}" class="btn btn-secondary">&larr; Back</a>
+    </section>
+
+    <section class="card">
+        <form th:action="@{/employees/save}" th:object="${employee}" method="post"
+              class="form" novalidate>
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-row">
+                <label for="firstName">First Name *</label>
+                <input id="firstName" type="text" th:field="*{firstName}"
+                       placeholder="e.g. Prashanth" required />
+                <small class="error"
+                       th:if="${#fields.hasErrors('firstName')}"
+                       th:errors="*{firstName}">First name error</small>
+            </div>
+
+            <div class="form-row">
+                <label for="lastName">Last Name *</label>
+                <input id="lastName" type="text" th:field="*{lastName}"
+                       placeholder="e.g. Kumar" required />
+                <small class="error"
+                       th:if="${#fields.hasErrors('lastName')}"
+                       th:errors="*{lastName}">Last name error</small>
+            </div>
+
+            <div class="form-row">
+                <label for="email">Email *</label>
+                <input id="email" type="email" th:field="*{email}"
+                       placeholder="name@company.com" required />
+                <small class="error"
+                       th:if="${#fields.hasErrors('email')}"
+                       th:errors="*{email}">Email error</small>
+            </div>
+
+            <div class="form-row">
+                <label for="department">Department *</label>
+                <select id="department" th:field="*{department}" required>
+                    <option value="">-- Select department --</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Operations">Operations</option>
+                    <option value="Sales">Sales</option>
+                </select>
+                <small class="error"
+                       th:if="${#fields.hasErrors('department')}"
+                       th:errors="*{department}">Department error</small>
+            </div>
+
+            <div class="form-row">
+                <label for="salary">Salary *</label>
+                <input id="salary" type="number" step="0.01" min="0"
+                       th:field="*{salary}" placeholder="50000" required />
+                <small class="error"
+                       th:if="${#fields.hasErrors('salary')}"
+                       th:errors="*{salary}">Salary error</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a th:href="@{/employees}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2026 Employee Management System</p>
+</footer>
+
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
